@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaundryGo! - Form Order</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; margin: 0; padding: 20px; background-color: #e0f2fe; color: #333; min-height: 100vh; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .container { max-width: 500px; margin: auto; animation: fadeInUp 0.8s ease-out forwards; }
+        
+        /* Header Premium */
+        .header { text-align: center; margin-bottom: 25px; background: white; padding: 25px 20px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,86,179,0.08); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;}
+        
+        /* Trik Menghilangkan Kotak Logo (Disesuaikan untuk Halaman Order yang Lebih Kecil) */
+        .logo { 
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+            border: 2px solid #f0f9ff;
+        }
+        
+        h1 { color: #0284c7; margin: 0; font-size: 24px; font-weight: 700; }
+        
+        /* Tombol Kembali Bulat (Floating) */
+        .btn-kembali { position: absolute; top: 25px; left: 20px; background: #f1f5f9; color: #475569; width: 40px; height: 40px; border-radius: 50%; text-decoration: none; font-size: 16px; display: flex; justify-content: center; align-items: center; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 4px 6px rgba(0,0,0,0.05);}
+        .btn-kembali:hover { background: #0284c7; color: white; transform: translateX(-5px) scale(1.05); box-shadow: 0 6px 12px rgba(2, 132, 199, 0.2);}
+
+        /* Form Order Section */
+        #order-section { background: white; padding: 35px 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,86,179,0.08); border: 1px solid #f0f9ff; position: relative;}
+        
+        /* Hiasan Atas Form */
+        #order-section::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 5px; background: #bae6fd; border-radius: 0 0 10px 10px; }
+
+        h2 { text-align: center; color: #1e293b; font-size: 20px; margin-top: 5px; margin-bottom: 25px; font-weight: 700; display: flex; justify-content: center; align-items: center; gap: 10px;}
+        h2 i { color: #0ea5e9; background: #e0f2fe; padding: 10px; border-radius: 12px; font-size: 18px;}
+
+        .form-group { margin-bottom: 20px; text-align: left; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 13px; color: #475569; letter-spacing: 0.5px; }
+        
+        /* Input dengan Ikon di dalamnya */
+        .input-wrapper { position: relative; }
+        .input-wrapper i { position: absolute; left: 15px; top: 16px; color: #94a3b8; font-size: 16px; transition: all 0.3s ease; pointer-events: none; }
+        
+        /* Penyesuaian ikon untuk textarea */
+        .textarea-wrapper i { top: 16px; }
+
+        input[type="text"], input[type="tel"], select, textarea { width: 100%; padding: 14px 14px 14px 45px; border: 2px solid #e2e8f0; border-radius: 12px; box-sizing: border-box; font-family: 'Poppins', sans-serif; font-size: 14px; transition: all 0.3s ease; background-color: #f8fafc; color: #334155; appearance: none; }
+        
+        /* Styling dropdown select di HP */
+        select { background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2394a3b8%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.4-12.8z%22%2F%3E%3C%2Fsvg%3E"); background-repeat: no-repeat; background-position: right 15px top 50%; background-size: 12px auto; }
+
+        /* Efek Menyala Saat Form Aktif */
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #38bdf8; background-color: #ffffff; box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15); }
+        input:focus + i, select:focus + i, textarea:focus + i, .input-wrapper:focus-within i { color: #0284c7; }
+
+        input::placeholder, textarea::placeholder { color: #cbd5e1; }
+        optgroup { font-weight: 700; color: #0284c7; background: #f8fafc;}
+        option { font-weight: 500; color: #334155; }
+
+        /* Tombol Kirim WA */
+        @keyframes pulseBtn { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
+        .btn-order { display: block; width: 100%; padding: 18px; background: linear-gradient(135deg, #ef4444, #dc2626); color: white; border: none; border-radius: 50px; font-size: 18px; font-weight: 800; cursor: pointer; text-align: center; transition: all 0.3s ease; margin-top: 35px; animation: pulseBtn 2s infinite; box-shadow: 0 10px 20px rgba(220, 38, 38, 0.3); letter-spacing: 0.5px;}
+        .btn-order:hover { background: linear-gradient(135deg, #dc2626, #b91c1c); transform: translateY(-3px); box-shadow: 0 12px 25px rgba(220, 38, 38, 0.4); animation: none; }
+        .btn-order:active { transform: translateY(1px); }
+        .btn-order i { margin-right: 8px; font-size: 20px;}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <a href="index.html" class="btn-kembali" title="Kembali"><i class="fa-solid fa-arrow-left"></i></a>
+        <img src="logo1.jpg" alt="Logo LaundryGo!" class="logo">
+        <h1>LaundryGo!</h1>
+    </div>
+
+    <div id="order-section">
+        <h2><i class="fa-solid fa-clipboard-list"></i> Data Pesanan</h2>
+        <form id="formLaundry" onsubmit="kirimKeWhatsApp(event)">
+            
+            <div class="form-group">
+                <label for="nama">NAMA LENGKAP :</label>
+                <div class="input-wrapper">
+                    <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="alamat">ALAMAT PENJEMPUTAN :</label>
+                <div class="input-wrapper textarea-wrapper">
+                    <textarea id="alamat" rows="3" placeholder="Masukkan detail alamat (Jalan, RT/RW, Patokan)" required></textarea>
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="nohp">NO HP / WHATSAPP :</label>
+                <div class="input-wrapper">
+                    <input type="tel" id="nohp" placeholder="Contoh: 08123456789" required>
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="layanan">PILIH LAYANAN :</label>
+                <div class="input-wrapper">
+                    <select id="layanan" required>
+                        <option value="">-- Silakan Pilih Layanan --</option>
+                        
+                        <optgroup label="REGULER SERVICE (3 Hari)">
+                            <option value="Reguler - Cuci Setrika">Cuci Setrika (Rp 6.500/kg)</option>
+                            <option value="Reguler - Cuci Lipat">Cuci Lipat (Rp 5.500/kg)</option>
+                            <option value="Reguler - Setrika">Setrika Saja (Rp 5.000/kg)</option>
+                        </optgroup>
+                        
+                        <optgroup label="KILAT SERVICE">
+                            <option value="Kilat 6 Jam - Cuci Setrika">6 Jam - Go Cuci Setrika (Rp 13.000/kg)</option>
+                            <option value="Kilat 4 Jam - Cuci Setrika">4 Jam - Go Cuci Setrika (Rp 16.500/kg)</option>
+                            <option value="Kilat 6 Jam - Cuci Lipat">6 Jam - Go Cuci Lipat (Rp 10.000/kg)</option>
+                            <option value="Kilat 4 Jam - Cuci Lipat">4 Jam - Go Cuci Lipat (Rp 13.500/kg)</option>
+                            <option value="Kilat 6 Jam - Setrika">6 Jam - Go Setrika Saja (Rp 8.000/kg)</option>
+                            <option value="Kilat 4 Jam - Setrika">4 Jam - Go Setrika Saja (Rp 10.000/kg)</option>
+                        </optgroup>
+                    </select>
+                    <i class="fa-solid fa-jug-detergent"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="catatan">CATATAN TAMBAHAN (Opsional):</label>
+                <div class="input-wrapper textarea-wrapper">
+                    <textarea id="catatan" rows="2" placeholder="Contoh: Tolong dipisah pakaian luntur"></textarea>
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-order"><i class="fa-brands fa-whatsapp"></i> KIRIM PESANAN KE WA</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function kirimKeWhatsApp(event) {
+        event.preventDefault(); 
+
+        const nomorAdmin = "6281390658133"; 
+
+        const nama = document.getElementById('nama').value;
+        const alamat = document.getElementById('alamat').value;
+        const nohp = document.getElementById('nohp').value;
+        const layanan = document.getElementById('layanan').value;
+        const catatan = document.getElementById('catatan').value;
+
+        // Mengganti greeting ke nama baru
+        let pesan = `Halo Admin LaundryGo!, saya ingin order:\n\n`;
+        pesan += `*📋 DATA PESANAN*\n`;
+        pesan += `👤 NAMA : ${nama}\n`;
+        pesan += `📍 ALAMAT : ${alamat}\n`;
+        pesan += `📞 NO HP/WA : ${nohp}\n`;
+        pesan += `🧺 LAYANAN : ${layanan}\n`;
+        if (catatan.trim() !== "") {
+            pesan += `📝 CATATAN : ${catatan}\n`;
+        }
+        pesan += `*Payment BRI/9283927389218392739(ZAHRA)*\n`;
+        
+
+        const pesanEncoded = encodeURIComponent(pesan);
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        
+        let linkWA = "";
+        if (isMobile) {
+            linkWA = `https://wa.me/${nomorAdmin}?text=${pesanEncoded}`;
+        } else {
+            linkWA = `https://web.whatsapp.com/send?phone=${nomorAdmin}&text=${pesanEncoded}`;
+        }
+
+        window.open(linkWA, '_blank');
+    }
+</script>
+
+</body>
+</html>
